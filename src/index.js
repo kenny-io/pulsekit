@@ -57,6 +57,16 @@ export function createMonitor(options = {}) {
     },
 
     /**
+     * Milliseconds since a service's last heartbeat, or null if unknown.
+     * @param {string} name
+     * @returns {number | null}
+     */
+    lastSeen(name) {
+      const entry = services.get(name);
+      return entry ? Date.now() - entry.lastBeat : null;
+    },
+
+    /**
      * Aggregate counts across all known services.
      * @returns {{ up: number, down: number, total: number }}
      */
