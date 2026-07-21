@@ -1,0 +1,35 @@
+# pulsekit
+
+Tiny heartbeat and uptime monitoring toolkit for Node.js services.
+
+## Install
+
+```bash
+npm install pulsekit
+```
+
+## Usage
+
+```js
+import { createMonitor } from "pulsekit";
+
+const monitor = createMonitor({ intervalMs: 30_000 });
+
+// Somewhere in each service's loop:
+monitor.beat("payments-api");
+
+// Later:
+monitor.status("payments-api"); // "up" | "down" | "unknown"
+monitor.services(); // [{ name: "payments-api", status: "up" }]
+```
+
+## API
+
+- `createMonitor(options?)` — create a monitor. `options.intervalMs` (default `30000`) is the max gap between heartbeats before a service is marked down.
+- `monitor.beat(name)` — record a heartbeat; registers the service on first call.
+- `monitor.status(name)` — `"up"`, `"down"`, or `"unknown"` for unregistered services.
+- `monitor.services()` — list all known services with their status.
+
+## License
+
+MIT

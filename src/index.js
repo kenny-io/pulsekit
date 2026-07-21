@@ -1,0 +1,50 @@
+/**
+ * pulsekit — tiny heartbeat and uptime monitoring toolkit.
+ *
+ * A monitor tracks named services. Each service reports heartbeats via
+ * `beat()`; a service that misses its interval is considered down.
+ */
+
+/**
+ * Create a new monitor.
+ *
+ * @param {object} [options]
+ * @param {number} [options.intervalMs=30000] - Max ms between heartbeats before a service is marked down.
+ * @returns {object} monitor with beat/status/services methods
+ */
+export function createMonitor(options = {}) {
+  const intervalMs = options.intervalMs ?? 30_000;
+  const services = new Map();
+
+  return {
+    /**
+     * Record a heartbeat for a service. Registers the service on first beat.
+     * @param {string} name - Unique service name.
+     */
+    beat(name) {
+      services.set(name, { lastBeat: Date.now() });
+    },
+
+    /**
+     * Get the status of a single service.
+     * @param {string} name
+     * @returns {"up" | "down" | "unknown"}
+     */
+    status(name) {
+      const entry = services.get(name);
+      if (!entry) return "unknown";
+      return Date.now() - entry.lastBeat <= intervalMs ? "up" : "down";
+    },
+
+    /**
+     * List all known services with their current status.
+     * @returns {Array<{ name: string, status: "up" | "down" }>}
+     */
+    services() {
+      return [...services.keys()].map((name) => ({
+        name,
+        status: this.status(name),
+      }));
+    },
+  };
+}
