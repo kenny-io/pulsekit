@@ -57,6 +57,14 @@ export function createMonitor(options = {}) {
     },
 
     /**
+     * Record a heartbeat for several services at once.
+     * @param {Array<string>} names
+     */
+    beatMany(names) {
+      for (const name of names) this.beat(name);
+    },
+
+    /**
      * Convenience boolean: true only when the service is currently "up".
      * @param {string} name
      * @returns {boolean}
