@@ -32,6 +32,7 @@ monitor.services(); // [{ name: "payments-api", status: "up" }]
 - `monitor.forget(name)` — stop tracking a service; returns `true` if it was tracked.
 - `monitor.summary()` — aggregate counts: `{ up, down, total }`.
 - `monitor.lastSeen(name)` — milliseconds since the last heartbeat, or `null` for unknown services.
+- `monitor.isUp(name)` — convenience boolean, `true` only when the status is `"up"`.
 
 ## License
 

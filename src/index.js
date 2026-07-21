@@ -57,6 +57,15 @@ export function createMonitor(options = {}) {
     },
 
     /**
+     * Convenience boolean: true only when the service is currently "up".
+     * @param {string} name
+     * @returns {boolean}
+     */
+    isUp(name) {
+      return this.status(name) === "up";
+    },
+
+    /**
      * Milliseconds since a service's last heartbeat, or null if unknown.
      * @param {string} name
      * @returns {number | null}
