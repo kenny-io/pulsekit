@@ -29,6 +29,8 @@ monitor.services(); // [{ name: "payments-api", status: "up" }]
 - `monitor.beat(name)` — record a heartbeat; registers the service on first call.
 - `monitor.status(name)` — `"up"`, `"down"`, or `"unknown"` for unregistered services.
 - `monitor.services()` — list all known services with their status.
+- `monitor.forget(name)` — stop tracking a service; returns `true` if it was tracked.
+- `monitor.summary()` — aggregate counts: `{ up, down, total }`.
 
 ## License
 

@@ -46,5 +46,28 @@ export function createMonitor(options = {}) {
         status: this.status(name),
       }));
     },
+
+    /**
+     * Stop tracking a service. Its status becomes "unknown".
+     * @param {string} name
+     * @returns {boolean} true if the service was being tracked
+     */
+    forget(name) {
+      return services.delete(name);
+    },
+
+    /**
+     * Aggregate counts across all known services.
+     * @returns {{ up: number, down: number, total: number }}
+     */
+    summary() {
+      let up = 0;
+      let down = 0;
+      for (const name of services.keys()) {
+        if (this.status(name) === "up") up += 1;
+        else down += 1;
+      }
+      return { up, down, total: up + down };
+    },
   };
 }
