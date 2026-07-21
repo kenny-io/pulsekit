@@ -25,7 +25,7 @@ monitor.services(); // [{ name: "payments-api", status: "up" }]
 
 ## API
 
-- `createMonitor(options?)` — create a monitor. `options.intervalMs` (default `30000`) is the max gap between heartbeats before a service is marked down.
+- `createMonitor(options?)` — create a monitor. `options.intervalMs` (default `30000`, i.e. 30 seconds) is the max gap between heartbeats before a service is marked down. Choose roughly 2-3x your expected beat cadence.
 - `monitor.beat(name)` — record a heartbeat; registers the service on first call.
 - `monitor.status(name)` — `"up"`, `"down"`, or `"unknown"` for unregistered services.
 - `monitor.services()` — list all known services with their status.
