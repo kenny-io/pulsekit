@@ -1,12 +1,17 @@
 {
   "name": "pulsekit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tiny heartbeat and uptime monitoring toolkit for Node.js services",
   "type": "module",
   "main": "src/index.js",
   "scripts": {
     "test": "node --test"
   },
-  "keywords": ["uptime", "heartbeat", "monitoring", "healthcheck"],
+  "keywords": [
+    "uptime",
+    "heartbeat",
+    "monitoring",
+    "healthcheck"
+  ],
   "license": "MIT"
 }
